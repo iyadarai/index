@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord — Login</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-artwork">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <div class="bg-blob blob-4"></div>
+        <div class="bg-blob blob-5"></div>
+        <canvas id="stars-canvas"></canvas>
+    </div>
+
+    <!-- Login Container -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card" id="authCard">
+            <!-- QR Code Side (Login only) -->
+            <div class="qr-section" id="qrSection">
+                <div class="qr-code-box">
+                    <div class="qr-code">
+                        <div class="qr-grid"></div>
+                        <div class="qr-logo">
+                            <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+                                <path
+                                    d="M23.0212 1.67671C21.3107 0.879656 19.5079 0.318797 17.6584 0C17.4062 0.461742 17.1749 0.934541 16.9708 1.4184C15.003 1.12145 12.9974 1.12145 11.0283 1.4184C10.8233 0.935053 10.5919 0.462474 10.3405 0C8.48074 0.321413 6.67777 0.882498 4.97733 1.67671C0.715996 7.77392 -0.438701 13.7333 0.138482 19.6089C2.22043 21.1455 4.55626 22.2986 7.04128 23.0209C7.55918 22.3207 8.01756 21.5782 8.41217 20.8008C7.66012 20.5196 6.93545 20.1731 6.24649 19.7664C6.43236 19.6327 6.61393 19.4952 6.78989 19.3615C9.06682 20.4323 11.5514 20.9893 14.0667 20.9893C16.582 20.9893 19.0666 20.4323 21.3435 19.3615C21.522 19.5039 21.7036 19.6414 21.8869 19.7664C21.1959 20.1742 20.4699 20.5218 19.7175 20.8046C20.1105 21.5807 20.5689 22.3232 21.0884 23.0247C23.5764 22.3048 25.9142 21.1517 27.9955 19.6089C28.6799 12.7464 27.0917 6.84287 23.0212 1.67671ZM9.68041 16.0571C8.25356 16.0571 7.0759 14.7506 7.0759 13.1498C7.0759 11.549 8.21601 10.2311 9.67602 10.2311C11.136 10.2311 12.3024 11.549 12.2849 13.1498C12.2674 14.7506 11.1317 16.0571 9.68041 16.0571ZM18.4534 16.0571C17.0222 16.0571 15.8489 14.7506 15.8489 13.1498C15.8489 11.549 16.989 10.2311 18.4534 10.2311C19.9178 10.2311 21.0754 11.549 21.0579 13.1498C21.0404 14.7506 19.9091 16.0571 18.4534 16.0571Z"
+                                    fill="white" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="qr-title">Log in with QR Code</h3>
+                <p class="qr-subtitle">Scan this with the <strong>Discord mobile app</strong> to log in instantly.</p>
+                <a href="#" class="qr-link">Or, sign in with passkey</a>
+            </div>
+
+            <div class="divider-vertical" id="dividerVertical"></div>
+
+            <!-- Login Form -->
+            <div class="form-section" id="formSection">
+                <div class="form-wrapper" id="loginForm">
+                    <h2 class="form-title">Welcome back!</h2>
+                    <p class="form-subtitle">We're so excited to see you again!</p>
+
+                    <form id="loginFormEl" autocomplete="off">
+                        <div class="input-group">
+                            <label for="loginEmail">EMAIL OR PHONE NUMBER <span class="required">*</span></label>
+                            <input type="text" id="loginEmail" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="loginPassword">PASSWORD <span class="required">*</span></label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot your password?</a>
+                        <button type="submit" class="btn-submit">Log In</button>
+                        <p class="form-footer">Need an account? <a href="#" id="showRegister">Register</a></p>
+                    </form>
+                </div>
+
+                <!-- Register Form (hidden) -->
+                <div class="form-wrapper hidden" id="registerForm">
+                    <h2 class="form-title">Create an account</h2>
+                    <form id="registerFormEl" autocomplete="off">
+                        <div class="input-group">
+                            <label for="regEmail">EMAIL <span class="required">*</span></label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regDisplayName">DISPLAY NAME</label>
+                            <input type="text" id="regDisplayName">
+                        </div>
+                        <div class="input-group">
+                            <label for="regUsername">USERNAME <span class="required">*</span></label>
+                            <input type="text" id="regUsername" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regPassword">PASSWORD <span class="required">*</span></label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="input-group">
+                            <label>DATE OF BIRTH <span class="required">*</span></label>
+                            <div class="dob-row">
+                                <select id="dobMonth" required>
+                                    <option value="" disabled selected>Month</option>
+                                    <option>January</option>
+                                    <option>February</option>
+                                    <option>March</option>
+                                    <option>April</option>
+                                    <option>May</option>
+                                    <option>June</option>
+                                    <option>July</option>
+                                    <option>August</option>
+                                    <option>September</option>
+                                    <option>October</option>
+                                    <option>November</option>
+                                    <option>December</option>
+                                </select>
+                                <select id="dobDay" required>
+                                    <option value="" disabled selected>Day</option>
+                                </select>
+                                <select id="dobYear" required>
+                                    <option value="" disabled selected>Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="emailUpdates">
+                            <label for="emailUpdates" class="checkbox-label">(Optional) It's okay to send me emails with
+                                Discord updates, tips, and special offers.</label>
+                        </div>
+                        <button type="submit" class="btn-submit">Continue</button>
+                        <p class="terms-text">By registering, you agree to Discord's <a href="#">Terms of Service</a>
+                            and <a href="#">Privacy Policy</a>.</p>
+                        <p class="form-footer"><a href="#" id="showLogin">Already have an account?</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Star canvas
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        function createStars() {
+            stars = [];
+            for (let i = 0; i < 80; i++) {
+                stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5 + 0.5, a: Math.random() * 0.5 + 0.2, da: (Math.random() - 0.5) * 0.01 });
+            }
+        }
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => { s.a += s.da; if (s.a <= 0.1 || s.a >= 0.7) s.da *= -1; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${s.a})`; ctx.fill(); });
+            requestAnimationFrame(drawStars);
+        }
+        resizeCanvas(); createStars(); drawStars();
+        window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+
+        // DOB
+        const daySelect = document.getElementById('dobDay'), yearSelect = document.getElementById('dobYear');
+        for (let d = 1; d <= 31; d++) { const o = document.createElement('option'); o.textContent = d; daySelect.appendChild(o); }
+        const cy = new Date().getFullYear();
+        for (let y = cy; y >= 1900; y--) { const o = document.createElement('option'); o.textContent = y; yearSelect.appendChild(o); }
+
+        // Toggle
+        const loginForm = document.getElementById('loginForm'), registerForm = document.getElementById('registerForm');
+        const qrSection = document.getElementById('qrSection'), divider = document.getElementById('dividerVertical');
+        const authCard = document.getElementById('authCard');
+
+        document.getElementById('showRegister').addEventListener('click', e => {
+            e.preventDefault(); loginForm.classList.add('hidden'); registerForm.classList.remove('hidden');
+            qrSection.style.display = 'none'; divider.style.display = 'none'; authCard.classList.add('register-mode');
+        });
+        document.getElementById('showLogin').addEventListener('click', e => {
+            e.preventDefault(); registerForm.classList.add('hidden'); loginForm.classList.remove('hidden');
+            qrSection.style.display = ''; divider.style.display = ''; authCard.classList.remove('register-mode');
+        });
+
+        // Submit
+        document.getElementById('loginFormEl').addEventListener('submit', e => { e.preventDefault(); window.location.href = 'app.html'; });
+        document.getElementById('registerFormEl').addEventListener('submit', e => { e.preventDefault(); window.location.href = 'app.html'; });
+    </script>
+</body>
+
+</html>
